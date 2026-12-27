@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./.github/assets/logo.svg" alt="awesome logo: a lens scans an index of packages and settles on the one that fits" width="140" height="140">
+<img src="./.github/assets/logo.svg" alt="awesome logo: sunglasses with an index of packages reflected in the lenses" width="140" height="140">
 
 <h1>Awesome tada5hi</h1>
 
