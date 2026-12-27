@@ -19,15 +19,12 @@ Includes the [authup](https://github.com/authup) and [routup](https://github.com
 
 <!-- package-list
 Read by the package-list-query and package-list-refresh skills (https://github.com/tada5hi/skills).
-Entry format, one entry per repository, keep it strict:
-- **[name](https://github.com/owner/repo)** – Short description ending with a period.\
-  **Packages**
-  - `pkg-a`
-  - `pypi: pkg-b`
-Items without a prefix are npm packages; other prefixes: pypi, action, image, plugin.
-Leave out the block when the entry is one npm package with the same name. Monorepos list the packages a consumer installs, not every internal one.
+Entry format, one line per repository, keep it strict:
+- **[name](https://github.com/owner/repo)** – Short description ending with a period.
+No package names: the description says what is in there, the repository says what to install.
 
 owners: tada5hi, authup, routup
+refreshed: 2026-12-28
 exclude:
 - tada5hi/typescript-swagger: superseded by tada5hi/trapi
 - tada5hi/docker-scan: superseded by tada5hi/docken
@@ -42,19 +39,6 @@ exclude:
 - routup/docs-theme: theme of the routup docs sites
 - routup/templates: starter templates
 - tada5hi/awesome: this list
-- @authup/*-console: console app bundles
-- @authup/*-kit: internal toolkits, pulled in by the listed packages
-- @authup/*-theme: pulled in by @authup/client-web-kit
-- @authup/server-config: internal
-- @authup/errors: internal
-- @authup/kit: internal
-- @authup/i18n: internal
-- @authup/specs: internal
-- @authup/client-web-admin: not published
-- @rapiq/adapter-kit: internal, pulled in by the adapters
-- @trapi/core: internal
-- @vuecs/*: listed packages cover the entry points; components install on demand
-- @tada5hi/eslint-config-*: replaced by @tada5hi/eslint-config
 -->
 
 ## Contents
@@ -79,105 +63,30 @@ exclude:
 ## Databases & ORM
 
 - **[typeorm-extension](https://github.com/tada5hi/typeorm-extension)** – Create, drop, migrate and seed TypeORM databases, detect schema drift, take advisory locks and classify database errors.
-- **[repoly](https://github.com/tada5hi/repoly)** – Entity repositories behind one contract, with TypeORM, Drizzle and in-memory implementations, transactions and row locks.\
-  **Packages**
-  - `repoly`
-  - `@repoly/typeorm`
-  - `@repoly/drizzle`
-  - `@repoly/memory`
-  - `@repoly/test-kit`
+- **[repoly](https://github.com/tada5hi/repoly)** – Entity repositories behind one contract, with TypeORM, Drizzle and in-memory implementations, transactions, row locks and a contract test suite.
 - **[redis-extension](https://github.com/tada5hi/redis-extension)** – Key watchers, typed values, scoreboards and key paths for ioredis clients and clusters.
 
 ## REST APIs & HTTP
 
-- **[rapiq](https://github.com/tada5hi/rapiq)** – Typed REST queries (fields, filters, relations, pagination, sort) end-to-end: builders, parsers, URL codec and SQL, TypeORM, Drizzle, Prisma and in-memory adapters, plus an experimental result cache.\
-  **Packages**
-  - `@rapiq/core`
-  - `@rapiq/codec-url`
-  - `@rapiq/parser-simple`
-  - `@rapiq/parser-expression`
-  - `@rapiq/parser-mongo`
-  - `@rapiq/adapter-typeorm`
-  - `@rapiq/adapter-sql`
-  - `@rapiq/adapter-drizzle`
-  - `@rapiq/adapter-prisma`
-  - `@rapiq/adapter-memory`
-  - `@rapiq/cache`
-  - `@rapiq/cache-redis`
-- **[hapic](https://github.com/tada5hi/hapic)** – Tiny fetch-based HTTP client with ready-made clients for OAuth2, Vault, Harbor, Loki, VictoriaLogs, YouTube, Instagram and TikTok.\
-  **Packages**
-  - `hapic`
-  - `@hapic/oauth2`
-  - `@hapic/vault`
-  - `@hapic/harbor`
-  - `@hapic/loki`
-  - `@hapic/victorialogs`
-  - `@hapic/youtube`
-  - `@hapic/instagram`
-  - `@hapic/tiktok`
-- **[trapi](https://github.com/tada5hi/trapi)** – Generate REST API metadata and OpenAPI/Swagger documents from TypeScript decorators.\
-  **Packages**
-  - `@trapi/cli`
-  - `@trapi/metadata`
-  - `@trapi/swagger`
-  - `@trapi/preset-decorators-express`
-  - `@trapi/preset-typescript-rest`
+- **[rapiq](https://github.com/tada5hi/rapiq)** – Typed REST queries (fields, filters, relations, pagination, sort) end-to-end: builders, parsers, URL codec and SQL, TypeORM, Drizzle, Prisma and in-memory adapters, plus an experimental result cache.
+- **[hapic](https://github.com/tada5hi/hapic)** – Tiny fetch-based HTTP client with ready-made clients for OAuth2, Vault, Harbor, Loki, VictoriaLogs, YouTube, Instagram and TikTok.
+- **[trapi](https://github.com/tada5hi/trapi)** – Generate REST API metadata and OpenAPI/Swagger documents from TypeScript decorators, as CLI or library, with presets for @decorators/express and typescript-rest.
 
 ## Routing
 
 - **[routup](https://github.com/routup/routup)** – Fast, lightweight, runtime-agnostic and asynchronous routing framework.
-- **[routup plugins](https://github.com/routup/plugins)** – Body, cookie and query parsing, file uploads, CORS, static assets, decorators, i18n, request logging, Prometheus metrics, rate limiting and Swagger UI for routup.\
-  **Packages**
-  - `@routup/basic`
-  - `@routup/body`
-  - `@routup/cookie`
-  - `@routup/query`
-  - `@routup/cors`
-  - `@routup/assets`
-  - `@routup/decorators`
-  - `@routup/i18n`
-  - `@routup/logger`
-  - `@routup/prometheus`
-  - `@routup/rate-limit`
-  - `@routup/rate-limit-redis`
-  - `@routup/swagger-ui`
-  - `@routup/upload`
+- **[routup plugins](https://github.com/routup/plugins)** – Body, cookie and query parsing, file uploads, CORS, static assets, decorators, i18n, request logging, Prometheus metrics, rate limiting and Swagger UI for routup.
 
 ## Authentication & Authorization
 
-- **[authup](https://github.com/authup/authup)** – Self-hosted IAM: OAuth2 and OpenID Connect provider with realms, RBAC and ABAC policies, MFA, admin and account consoles.\
-  **Packages**
-  - `authup`
-  - `create-authup`
-  - `@authup/server-core`
-  - `@authup/access`
-  - `@authup/core-kit`
-  - `@authup/core-http-kit`
-  - `@authup/client-web-kit`
-  - `@authup/client-web-nuxt`
-  - `@authup/client-web-components`
-  - `@authup/server-adapter-node`
-  - `@authup/server-adapter-web`
-  - `@authup/server-adapter-socket-io`
-  - `@authup/server-adapter-redis`
-- **[authup python-sdk](https://github.com/authup/python-sdk)** – Python plugins for authup: FastAPI, ASGI, httpx and requests integrations.\
-  **Packages**
-  - `pypi: authup`
+- **[authup](https://github.com/authup/authup)** – Self-hosted IAM: OAuth2 and OpenID Connect provider with realms, RBAC and ABAC policies, MFA, admin and account consoles, plus a typed API client, Vue and Nuxt components, and server adapters for Node.js, Web runtimes, Socket.IO and Redis.
+- **[authup python-sdk](https://github.com/authup/python-sdk)** – Python plugins for authup: FastAPI, ASGI, httpx and requests integrations.
 - **[vouchly](https://github.com/tada5hi/vouchly)** – Verify OAuth2 and OIDC tokens against trusted issuers: JWT, introspection and certificate-bound tokens, on any Web runtime.
 
 ## Validation & Errors
 
-- **[validup](https://github.com/tada5hi/validup)** – Compose validators and nested containers onto object paths, with Zod, Standard Schema, validator.js and Vue 3 integrations.\
-  **Packages**
-  - `validup`
-  - `@validup/zod`
-  - `@validup/standard-schema`
-  - `@validup/validator-js`
-  - `@validup/vue`
-- **[ebec](https://github.com/tada5hi/ebec)** – Extensible, type-safe error classes with code derivation, message interpolation, grouping, JSON serialization and 43 ready-made HTTP errors.\
-  **Packages**
-  - `@ebec/core`
-  - `@ebec/http`
+- **[validup](https://github.com/tada5hi/validup)** – Compose validators and nested containers onto object paths, with Zod, Standard Schema, validator.js and Vue 3 integrations.
+- **[ebec](https://github.com/tada5hi/ebec)** – Extensible, type-safe error classes with code derivation, message interpolation, grouping, JSON serialization and 43 ready-made HTTP errors.
 
 ## Objects & Data
 
@@ -192,11 +101,7 @@ exclude:
 - **[eldin](https://github.com/tada5hi/eldin)** – Lightweight, type-safe dependency injection container with scoped lifetimes and hierarchical containers.
 - **[orkos](https://github.com/tada5hi/orkos)** – Modular application orchestrator with dependency-ordered startup and shutdown.
 - **[singa](https://github.com/tada5hi/singa)** – Tiny library to create and manage singleton instances.
-- **[hubwire](https://github.com/tada5hi/hubwire)** – Components with a start/stop/status lifecycle, command handlers, scheduled jobs and a message bus routing commands between them.\
-  **Packages**
-  - `hubwire`
-  - `@hubwire/amqp`
-  - `@hubwire/test`
+- **[hubwire](https://github.com/tada5hi/hubwire)** – Components with a start/stop/status lifecycle, command handlers, scheduled jobs and a message bus routing commands between them, in process or over RabbitMQ.
 - **[amqp-extension](https://github.com/tada5hi/amqp-extension)** – Publish and consume RabbitMQ messages without amqplib boilerplate: reconnects, exchange and queue setup, payload encoding.
 
 ## Configuration, Environment & Files
@@ -207,33 +112,11 @@ exclude:
 
 ## Internationalization
 
-- **[ilingo](https://github.com/tada5hi/ilingo)** – Lightweight, framework-agnostic translation library with file-system store, Vue 3, validup, Vuelidate and vuecs integrations.\
-  **Packages**
-  - `ilingo`
-  - `@ilingo/fs`
-  - `@ilingo/vue`
-  - `@ilingo/validup`
-  - `@ilingo/validup-vue`
-  - `@ilingo/vuelidate`
-  - `@ilingo/vuecs`
+- **[ilingo](https://github.com/tada5hi/ilingo)** – Lightweight, framework-agnostic translation library with file-system store, Vue 3, validup, Vuelidate and vuecs integrations.
 
 ## Frontend
 
-- **[vuecs](https://github.com/tada5hi/vuecs)** – Vue 3 theming framework: themeable components, design tokens, dark mode and runtime palettes with Tailwind, Bootstrap and Bulma themes.\
-  **Packages**
-  - `@vuecs/core`
-  - `@vuecs/design`
-  - `@vuecs/theme-tailwind`
-  - `@vuecs/theme-bootstrap`
-  - `@vuecs/theme-bulma`
-  - `@vuecs/nuxt`
-  - `@vuecs/forms`
-  - `@vuecs/table`
-  - `@vuecs/list`
-  - `@vuecs/overlays`
-  - `@vuecs/navigation`
-  - `@vuecs/pagination`
-  - `@vuecs/tree`
+- **[vuecs](https://github.com/tada5hi/vuecs)** – Vue 3 theming framework: themeable components (forms, tables, lists, trees, overlays, navigation, pagination), design tokens, dark mode and runtime palettes with Tailwind, Bootstrap and Bulma themes and a Nuxt module.
 
 ## Desktop
 
@@ -249,36 +132,21 @@ exclude:
 - **[docken](https://github.com/tada5hi/docken)** – Utilities on top of dockerode, including scanning organized Dockerfiles on the file system.
 - **[craneship](https://github.com/tada5hi/craneship)** – Build, tag and push Docker images with tags derived from the git ref, as GitHub Action, CLI and library.
 - **[hevi](https://github.com/tada5hi/hevi)** – Version and release Helm charts: bump versions across file:// dependencies, push to OCI registries and GitHub Pages.
-- **[hevi-action](https://github.com/tada5hi/hevi-action)** – GitHub Action to run hevi.\
-  **Packages**
-  - `action: tada5hi/hevi-action`
-- **[monoship](https://github.com/tada5hi/monoship)** – Publish only the npm workspace packages the registry is missing, resolving workspace: dependencies and supporting OIDC trusted publishing.
-- **[github-runner](https://github.com/tada5hi/github-runner)** – GitHub Actions runner image with libatomic1, g++, make and the GitHub CLI added.\
-  **Packages**
-  - `image: ghcr.io/tada5hi/github-runner`
+- **[hevi-action](https://github.com/tada5hi/hevi-action)** – GitHub Action to run hevi.
+- **[monoship](https://github.com/tada5hi/monoship)** – Publish only the npm workspace packages the registry is missing, resolving workspace: dependencies and supporting OIDC trusted publishing, as CLI, GitHub Action and library.
+- **[github-runner](https://github.com/tada5hi/github-runner)** – GitHub Actions runner image with libatomic1, g++, make and the GitHub CLI added.
 
 ## Developer Tooling
 
-- **[javascript](https://github.com/tada5hi/javascript)** – Shared ESLint (TypeScript and Vue), Prettier, commitlint, tsconfig and semantic-release configurations, plus custom ESLint rules.\
-  **Packages**
-  - `@tada5hi/eslint-config`
-  - `@tada5hi/eslint-plugin`
-  - `@tada5hi/prettier-config`
-  - `@tada5hi/commitlint-config`
-  - `@tada5hi/tsconfig`
-  - `@tada5hi/semantic-release`
+- **[javascript](https://github.com/tada5hi/javascript)** – Shared ESLint (TypeScript and Vue), Prettier, commitlint, tsconfig and semantic-release configurations, plus custom ESLint rules.
 
 ## Agent Skills
 
-- **[skills](https://github.com/tada5hi/skills)** – Curated agent skills for Claude Code and other agents: agent docs, READMEs, release notes, PR review triage, type audits and more.\
-  **Packages**
-  - `plugin: tada5hi/skills`
+- **[skills](https://github.com/tada5hi/skills)** – Curated agent skills for Claude Code and other agents: agent docs, READMEs, release notes, PR review triage, type audits and more.
 
 ## Also Maintaining
 
-- **[rollup/plugins](https://github.com/rollup/plugins)** – The official Rollup plugins.\
-  **Packages**
-  - `@rollup/plugin-*`
+- **[rollup/plugins](https://github.com/rollup/plugins)** – The official Rollup plugins.
 - **[eslint-config-rollup](https://github.com/rollup/eslint-config-rollup)** – Shareable ESLint configuration for Rollup projects.
 
 ## License
